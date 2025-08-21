@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Mentor Platform</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f7f7f7; }
+  header { background: #4CAF50; color: white; padding: 20px; text-align: center; }
+  h1 { margin: 0; }
+  main { padding: 20px; max-width: 900px; margin: auto; }
+  .buttons { text-align: center; margin: 20px 0; }
+  .buttons button { padding: 10px 20px; margin: 0 10px; cursor: pointer; background: #4CAF50; color: white; border: none; border-radius: 5px; }
+  .filter { display: flex; justify-content: space-between; margin-bottom: 20px; }
+  select { padding: 5px; border-radius: 5px; border: 1px solid #ccc; }
+  .mentor { background: white; border-radius: 8px; padding: 15px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .mentor button { margin-top: 10px; background: #2196F3; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+  form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-top: 30px; }
+  form input, form select { width: 100%; padding: 8px; margin: 5px 0 15px 0; border-radius: 5px; border: 1px solid #ccc; }
+  form button { background: #4CAF50; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; width: 100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Global Mentor Platform</h1>
+</header>
+
+<main>
+
+  <div class="buttons">
+    <button onclick="document.getElementById('mentorList').scrollIntoView()">Browse Mentors</button>
+    <button onclick="document.getElementById('mentorForm').scrollIntoView()">Become a Mentor</button>
+  </div>
+
+  <div id="mentorSection">
+    <div class="filter">
+      <label>Field: 
+        <select id="fieldFilter">
+          <option value="all">All</option>
+          <option value="Technology">Technology</option>
+          <option value="Business">Business</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Personal Development">Personal Development</option>
+        </select>
+      </label>
+
+      <label>Language: 
+        <select id="languageFilter">
+          <option value="all">All</option>
+          <option value="English">English</option>
+          <option value="Spanish">Spanish</option>
+          <option value="French">French</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="mentorList"></div>
+  </div>
+
+  <form id="mentorForm">
+    <h2>Become a Mentor</h2>
+    <input type="text" id="mentorName" placeholder="Full Name" required>
+    <select id="mentorField" required>
+      <option value="">Select Field</option>
+      <option value="Technology">Technology</option>
+      <option value="Business">Business</option>
+      <option value="Marketing">Marketing</option>
+      <option value="Personal Development">Personal Development</option>
+    </select>
+    <select id="mentorLanguage" required>
+      <option value="">Select Language</option>
+      <option value="English">English</option>
+      <option value="Spanish">Spanish</option>
+      <option value="French">French</option>
+    </select>
+    <input type="email" id="mentorContact" placeholder="Email" required>
+    <button type="submit">Register as Mentor</button>
+  </form>
+
+</main>
+
+<script>
+let mentors = [
+  {name: "Alice Johnson", field: "Technology", language: "English", contact: "mailto:alice@example.com"},
+  {name: "Carlos Gomez", field: "Business", language: "Spanish", contact: "mailto:carlos@example.com"},
+  {name: "Marie Dupont", field: "Marketing", language: "French", contact: "mailto:marie@example.com"},
+  {name: "John Smith", field: "Personal Development", language: "English", contact: "mailto:john@example.com"},
+  {name: "Emma Brown", field: "Business", language: "English", contact: "mailto:emma@example.com"}
+];
+
+const mentorList = document.getElementById("mentorList");
+const fieldFilter = document.getElementById("fieldFilter");
+const languageFilter = document.getElementById("languageFilter");
+
+function displayMentors() {
+  const field = fieldFilter.value;
+  const language = languageFilter.value;
+  mentorList.innerHTML = '';
+
+  mentors.forEach(m => {
+    if ((field === "all" || m.field === field) && (language === "all" || m.language === language)) {
+      const div = document.createElement('div');
+      div.className = "mentor";
+      div.innerHTML = `<strong>${m.name}</strong><br>Field: ${m.field}<br>Language: ${m.language}<br><button onclick="window.location.href='${m.contact}'">Contact</button>`;
+      mentorList.appendChild(div);
+    }
+  });
+}
+
+fieldFilter.addEventListener('change', displayMentors);
+languageFilter.addEventListener('change', displayMentors);
+
+displayMentors();
+
+document.getElementById("mentorForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const name = document.getElementById("mentorName").value;
+  const field = document.getElementById("mentorField").value;
+  const language = document.getElementById("mentorLanguage").value;
+  const contact = "mailto:" + document.getElementById("mentorContact").value;
+
+  mentors.push({name, field, language, contact});
+  displayMentors();
+  this.reset();
+  alert("Mentor registered successfully!");
+});
+</script>
+
+</body>
+</html>
